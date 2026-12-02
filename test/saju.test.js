@@ -65,6 +65,15 @@ test('시주: 오서둔 규칙(갑·기일 갑자시 … 무·계일 임자시)�
   assert.ok(P(1995, 3, 14, '13:10').flags.some(f => /경도 보정/.test(f)));
   assert.strictEqual(P(1995, 3, 14, '14:00').flags.length, 0);
 });
+test('23시대 확인 필요 상자에 당일 일간 시주 후보를 구체적으로 적는다', () => {
+  const z = P(1995, 3, 14, '23:10');            // 이 도구(다음날 일간 시두): 병자시, 당일 일간 시두: 갑자시
+  assert.strictEqual(z.pillars.day.ko, '갑진');
+  assert.strictEqual(z.pillars.hour.ko, '병자');
+  const f = z.flags.find(x => /23시대/.test(x));
+  assert.ok(f);
+  assert.match(f, /당일 일간으로 보면 갑자\(甲子\) 같은 다른 값이 나올 수 있어요/);
+  assert.match(f, /다음날 일간으로 병자\(丙子\)시/);
+});
 test('한국 시계의 옛 시간대·서머타임을 반영한다(1955 UTC+9:30 서머타임, 1988 UTC+10)', () => {
   assert.strictEqual(new Date(S.seoulToUtc(1988, 7, 1, 12, 0)).toISOString(), '1988-07-01T02:00:00.000Z');
   assert.strictEqual(new Date(S.seoulToUtc(1995, 3, 14, 12, 0)).toISOString(), '1995-03-14T03:00:00.000Z');

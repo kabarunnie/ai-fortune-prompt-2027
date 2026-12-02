@@ -98,7 +98,10 @@
         hourAlt = hourPillar(stem2, br2);
         flags.push(`시주 경계 시각: 시계 시각 그대로면 ${fmt(hour)}시, 서울 경도 보정(약 −30분)을 하면 ${fmt(hourAlt)}시`);
       }
-      if (t >= 23 * 60) flags.push(`23시대 출생: 일주를 그날(${fmt(day)})로 보는 방식(야자시)과 다음 날(${fmt(dayPillar(...nextDate(y, m, d)))})로 보는 방식이 있음`);
+      if (t >= 23 * 60) {
+        const sameDayHour = hourPillar(day.s, br); // 당일 일간으로 시두를 세는 방식
+        flags.push(`23시대 출생: 일주를 그날(${fmt(day)})로 보는 방식(야자시)과 다음 날(${fmt(dayPillar(...nextDate(y, m, d)))})로 보는 방식이 있음. 사이트에 따라 23시대 시주를 당일 일간으로 보면 ${fmt(sameDayHour)} 같은 다른 값이 나올 수 있어요(이 도구는 다음날 일간으로 ${fmt(hour)}시)`);
+      }
     }
     const dm = day.s;
     const chars = [ym.year.s, ym.month.s, day.s].map(s => GAN_EL[s]).concat([ym.year.b, ym.month.b, day.b].map(b => JI_EL[b]));
