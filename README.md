@@ -48,7 +48,7 @@ AI가 틀리기 쉬운 **만세력 계산**을 이 도구가 대신 합니다. �
 ## 개발
 
 ```bash
-npm test   # Node 18+ 내장 테스트, 의존성 없음 (26개)
+npm test   # Node 18+ 내장 테스트, 의존성 없음 (29개)
 ```
 
 `saju.js` 계산 · `jeol-table.js` 절입 시각표 · `kit.js` 프롬프트 · `index.html` 화면 · `test/` 테스트와 한국천문연구원 대조 자료(`test/fixtures/`) · `tools/` 시각표 생성·대조(개발용, lunar-javascript 필요) · [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)
