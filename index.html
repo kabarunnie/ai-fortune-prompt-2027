@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 운세 프롬프트 빌더 — AI머니</title>
+<meta name="description" content="생년과 관심 분야를 고르면 ChatGPT·Gemini·Claude에 붙여 넣을 구조화 프롬프트를 만들어 줘요. 설치·가입·결제 없음, 입력은 내 브라우저 안에서만 쓰여요. 재미로 보는 콘텐츠.">
+<style>
+  :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --bad:#9A3B33; --ok:#3F5443; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 22px 64px; }
+  .kicker { display:inline-block; background:var(--coral); color:#FFFBF6; font-weight:700; font-size:13px; padding:3px 10px; border-radius:6px; margin:0 0 10px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing:-0.6px; line-height:1.25; }
+  .lead { margin: 0; color: var(--muted); max-width: 720px; }
+  .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; margin: 22px 0; overflow: hidden; }
+  .card .bar { display:flex; gap:8px; align-items:center; padding: 12px 18px; border-bottom: 1px solid var(--rule); background: var(--soft); color: var(--muted); font-size: 13px; }
+  .card .bar b { color: var(--ink); font-size: 15px; }
+  .card .bar .no { background: var(--coral); color:#FFFBF6; border-radius: 50%; width: 24px; height: 24px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .body { padding: 18px 20px 20px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 14px 16px; }
+  label, .lab { font-weight: 700; display:block; margin: 0 0 4px; font-size: 14px; }
+  select, input[type=number] { width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font: inherit; }
+  .row3 { display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px; }
+  .checks label { font-weight:600; margin:0; display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border:1.5px solid var(--line); border-radius:999px; background:#fff; cursor:pointer; }
+  .checks input:checked + span { color: var(--coral); font-weight:800; }
+  .checks label:has(input:checked) { border-color: var(--coral); background:#FBEAE2; }
+  .tabs { display:flex; gap:8px; margin-bottom: 12px; }
+  .tab { font: inherit; font-weight:700; padding:8px 14px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .tab[aria-pressed=true] { background: var(--coral); border-color: var(--coral); color:#FFFBF6; }
+  pre { background:#fff; border:1.5px dashed var(--line); border-radius:12px; padding:14px 16px; white-space:pre-wrap; word-break:keep-all; margin: 0 0 10px; font: 14px/1.65 "D2Coding","IBM Plex Mono",ui-monospace,Menlo,monospace; max-height: 520px; overflow:auto; }
+  button.act { font: inherit; font-weight: 800; background: var(--coral); color: #FFFBF6; border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; margin: 4px 8px 0 0; }
+  button.ghost { background: transparent; color: var(--coral); border: 1.5px solid var(--coral); }
+  .chip { font: inherit; font-weight:600; font-size: 14px; padding:7px 12px; border-radius:999px; border:1.5px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; margin: 0 6px 8px 0; }
+  .chip:hover { border-color: var(--coral); }
+  .small { font-size: 13px; color: var(--muted); }
+  .ok { color: var(--ok); font-weight:700; } .fail { color: var(--bad); font-weight:700; }
+  .links a { display:inline-block; margin: 6px 10px 0 0; color: var(--coral); font-weight:700; }
+  .notice { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius:12px; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  .err { border-color: var(--bad) !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">AI머니 · AI 활용 도구</span>
+  <h1>2027 운세 프롬프트 빌더</h1>
+  <p class="lead">운세를 계산해 주는 도구가 아니에요. 생년과 관심 분야를 고르면 <b>ChatGPT·Gemini·Claude에 붙여 넣을 프롬프트</b>를 역할·입력·규칙·출력 형식 4칸으로 짜 줘요. 이 페이지는 입력을 저장하거나 보내지 않아요.</p>
+</header>
+
+<div class="notice"><b>재미로 보는 콘텐츠예요.</b> AI의 풀이는 근거를 보장하지 않는 참고용이고, 건강·돈·법률 같은 결정을 대신하지 않아요. 은행·포털 등 어떤 서비스와도 관계없는 개인 제작물이에요. <b>이름·연락처·주소는 넣지 마세요</b>(입력칸도 없어요).</div>
+
+<section class="card" id="c1">
+  <div class="bar"><span class="no">1</span><b>입력 — 이것만 고르면 돼요</b></div>
+  <div class="body">
+    <div class="grid">
+      <div>
+        <span class="lab">생일</span>
+        <div class="row3">
+          <input id="year" type="number" inputmode="numeric" min="1930" max="2015" placeholder="출생연도 (필수)" aria-label="출생연도">
+          <input id="month" type="number" inputmode="numeric" min="1" max="12" placeholder="월" aria-label="월">
+          <input id="day" type="number" inputmode="numeric" min="1" max="31" placeholder="일" aria-label="일">
+        </div>
+      </div>
+      <div><label for="calendar">양력·음력</label><select id="calendar"></select></div>
+      <div><label for="timeslot">태어난 시간대</label><select id="timeslot"></select></div>
+      <div><label for="gender">성별</label><select id="gender"></select></div>
+      <div><label for="status">현재 상황</label><select id="status"></select></div>
+      <div><label for="lens">풀이 관점</label><select id="lens"></select></div>
+      <div><label for="tone">말투</label><select id="tone"></select></div>
+      <div><label for="length">분량</label><select id="length"></select></div>
+    </div>
+    <div style="margin-top:16px"><span class="lab">보고 싶은 분야 (하나 이상)</span><div class="checks" id="interests"></div></div>
+    <button class="act" id="mk">프롬프트 만들기</button>
+    <span class="small" id="mkmsg" role="status"></span>
+  </div>
+</section>
+
+<section class="card" id="c2">
+  <div class="bar"><span class="no">2</span><b>결과 — 복사해서 쓰는 AI에 붙여 넣기</b></div>
+  <div class="body">
+    <div class="tabs" role="group" aria-label="프롬프트 방식">
+      <button class="tab" id="t-structured" aria-pressed="true">4칸 구조</button>
+      <button class="tab" id="t-oneline" aria-pressed="false">한 줄 질문(비교용)</button>
+    </div>
+    <pre id="prompt" aria-live="polite">위에서 생년을 넣고 「프롬프트 만들기」를 눌러 주세요.</pre>
+    <div class="small" id="pnote"></div>
+    <button class="act" id="cp">복사</button><span class="small" id="cpmsg" role="status"></span>
+    <div class="links small">붙여 넣을 곳(새 창): <a id="l-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT</a><a id="l-gemini" target="_blank" rel="noopener noreferrer">Gemini</a><a id="l-claude" target="_blank" rel="noopener noreferrer">Claude</a></div>
+    <p class="small" style="margin:10px 0 0">같은 정보로 「4칸 구조」와 「한 줄 질문」을 각각 복사해 같은 AI에 넣어 보면 답이 어떻게 달라지는지 비교할 수 있어요. 복사해 붙여 넣은 내용은 쓰는 AI 서비스가 받아요.</p>
+  </div>
+</section>
+
+<section class="card" id="c3">
+  <div class="bar"><span class="no">3</span><b>답을 받은 다음 — 이어 물어보기</b></div>
+  <div class="body" id="fu"></div>
+</section>
+
+<footer>
+  MIT 라이선스 · 소스 <a href="https://github.com/kabarunnie/ai-fortune-prompt-2027">github.com/kabarunnie/ai-fortune-prompt-2027</a><br>
+  AI머니(@aisuwang) · 개인 제작물이며 어떤 은행·포털·AI 회사와도 관계없어요. 이 페이지는 쿠키·저장소·네트워크 요청을 쓰지 않아요.
+</footer>
+</div>
+<script src="kit.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const K = window.Fortune, O = K.OPTIONS;
+  let mode = 'structured', current = { structured: '', oneline: '' };
+
+  ['calendar','timeslot','gender','status','lens','tone','length'].forEach(id => {
+    $('#' + id).innerHTML = Object.entries(O[id]).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    $('#' + id).value = K.DEFAULTS[id];
+  });
+  $('#interests').innerHTML = Object.entries(O.interests).map(([k, v]) =>
+    `<label><input type="checkbox" value="${k}"${K.DEFAULTS.interests.includes(k) ? ' checked' : ''}><span>${v}</span></label>`).join('');
+  K.AI_LINKS.forEach(l => { const a = $('#l-' + l.id); a.href = l.url; });
+
+  const read = () => ({
+    year: $('#year').value, month: $('#month').value, day: $('#day').value,
+    calendar: $('#calendar').value, timeslot: $('#timeslot').value, gender: $('#gender').value, status: $('#status').value,
+    lens: $('#lens').value, tone: $('#tone').value, length: $('#length').value,
+    interests: Array.from(document.querySelectorAll('#interests input:checked')).map(i => i.value),
+  });
+  const LABELS = { year: '출생연도(1930~2015)', month: '월(1~12)', day: '일(없는 날짜예요)', interests: '분야 하나 이상', calendar: '양력·음력', timeslot: '태어난 시간대', gender: '성별', status: '현재 상황', lens: '풀이 관점', tone: '말투', length: '분량' };
+
+  function show() {
+    $('#prompt').textContent = current[mode] || '위에서 생년을 넣고 「프롬프트 만들기」를 눌러 주세요.';
+    $('#t-structured').setAttribute('aria-pressed', mode === 'structured');
+    $('#t-oneline').setAttribute('aria-pressed', mode === 'oneline');
+    $('#pnote').textContent = current[mode] ? `글자 ${current[mode].length}자 · ${mode === 'structured' ? '역할·입력·규칙·출력 형식 4칸' : '구조 없는 한 줄 질문'}` : '';
+  }
+  function build() {
+    ['year','month','day'].forEach(i => $('#' + i).classList.remove('err'));
+    const inp = read(), v = K.validate(inp);
+    if (!v.ok) {
+      v.errors.forEach(e => { const n = $('#' + e); if (n) n.classList.add('err'); });
+      $('#mkmsg').textContent = '확인해 주세요: ' + v.errors.map(e => LABELS[e] || e).join(', '); $('#mkmsg').className = 'small fail';
+      return false;
+    }
+    current.structured = K.buildStructured(inp).text; current.oneline = K.buildOneLine(inp).text;
+    $('#mkmsg').textContent = '만들었어요. 아래에서 복사하세요.'; $('#mkmsg').className = 'small ok';
+    $('#fu').innerHTML = K.followUps(inp).map((f, i) => `<button class="chip" data-i="${i}">${f.label}</button>`).join('') +
+      '<div class="small" id="fumsg" role="status">버튼을 누르면 이어 물을 문장이 복사돼요. 답을 받은 같은 대화창에 붙여 넣으세요.</div>';
+    window.__fu = K.followUps(inp);
+    show(); return true;
+  }
+  function selectNode(node) { const r = document.createRange(); r.selectNodeContents(node); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  async function doCopy(text, node, msgEl) {
+    const res = await K.copyText(text, navigator.clipboard, () => { if (!node) return false; selectNode(node); return document.execCommand && document.execCommand('copy'); });
+    if (!res.ok && node && res.reason === 'manual') selectNode(node);
+    msgEl.textContent = res.msg; msgEl.className = 'small ' + (res.ok ? 'ok' : 'fail');
+  }
+  $('#mk').onclick = build;
+  $('#t-structured').onclick = () => { mode = 'structured'; show(); };
+  $('#t-oneline').onclick = () => { mode = 'oneline'; show(); };
+  $('#cp').onclick = () => doCopy(current[mode], $('#prompt'), $('#cpmsg'));
+  $('#fu').onclick = e => { const b = e.target.closest('.chip'); if (b) doCopy(window.__fu[Number(b.dataset.i)].text, null, $('#fumsg')); };
+
+  // 화면 캡처·설명용 예시 채우기: ?demo=1 (예시 생년, 저장·전송 없음)
+  const q = new URLSearchParams(location.search);
+  if (q.get('demo') === '1') {
+    $('#year').value = '1995'; $('#month').value = '3'; $('#day').value = '14';
+    $('#status').value = 'worker'; $('#lens').value = 'saju'; $('#length').value = 'normal';
+    document.querySelectorAll('#interests input').forEach(i => { i.checked = ['work','money','health'].includes(i.value); });
+    build(); if (q.get('view') === 'oneline') { mode = 'oneline'; show(); }
+  }
+})();
+</script>
+</body>
+</html>

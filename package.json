@@ -1,0 +1,8 @@
+{
+  "name": "ai-fortune-prompt-2027",
+  "version": "1.0.0",
+  "description": "2027 운세 프롬프트 빌더. 생년·관심 분야를 고르면 ChatGPT·Gemini·Claude에 붙여 넣을 구조화 프롬프트를 조립합니다. 운세를 계산하지 않고, 입력을 저장·전송하지 않는 정적 페이지.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node --test test/kit.test.js" }
+}
