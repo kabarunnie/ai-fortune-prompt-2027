@@ -1,7 +1,7 @@
 /* 사주 네 기둥 계산 (브라우저·Node 공용, 서버 없음).
  * - 연주: 입춘 절입 시각 기준 / 월주: 12절 절입 시각 기준 (jeol-table.js, 한국천문연구원 2021~2027 값과 최대 0.52분 차 검증)
  * - 일주: 한국 시계 날짜(자정 기준)의 율리우스 적일로 60갑자 (한국천문연구원 일진과 대조)
- * - 시주: 시계 시각 그대로(경도 보정 없음), 오서둔(五鼠遁). 23시대는 야자시(일주는 그날, 시간은 다음 날 천간) 규칙.
+ * - 시주: 시계 시각 그대로(경도 보정 없음; 보정을 쓰는 방식은 −30~32분, 1954-03-21~1961-08-09는 −2분 후보로 표시), 오서둔(五鼠遁). 23시대는 야자시(일주는 그날, 시간은 다음 날 천간) 규칙.
  * - 한국 시계 → UTC는 Intl 'Asia/Seoul' 시간대 자료(1954~61 UTC+8:30, 서머타임 반영)로 바꾼다.
  * 경계에 걸리면 값을 단정하지 않고 flags에 「확인 필요」와 후보를 남긴다. */
 (function (root, f) {
@@ -60,6 +60,8 @@
     return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
   }
   function dayPillar(y, m, d) { const i = mod(jdn(y, m, d) + 49, 60); return gz(i % 10, i % 12); }
+  // 1954-03-21 ~ 1961-08-09: 한국 표준시가 UTC+8:30(동경 127.5°)이라 서울(약 127°) 경도 보정은 약 −2분
+  function inUtc830(y, m, d) { const k = y * 10000 + m * 100 + d; return k >= 19540321 && k <= 19610809; }
   function hourBranch(min) { return Math.floor(mod(min + 60, 1440) / 120); }
   function hourPillar(dayStem, branch) { return gz(mod((dayStem % 5) * 2 + branch, 10), branch); }
   function sipsin(dm, stem) {
@@ -92,11 +94,15 @@
       const br = hourBranch(t);
       const stemDay = t >= 23 * 60 ? dayPillar(...nextDate(y, m, d)).s : day.s;   // 야자시
       hour = hourPillar(stemDay, br);
-      const br2 = hourBranch(t - 30);                                              // 서울 경도 보정(약 −30분)을 쓰는 방식
-      if (br2 !== br) {
-        const stem2 = (t - 30) >= 23 * 60 ? dayPillar(...nextDate(y, m, d)).s : day.s;
+      // 서울 경도 보정을 쓰는 방식: 보통 −30~32분(사이트마다 30·32분), 표준시가 동경 127.5°였던 기간은 −2분.
+      const [cMin, cMax, cLabel] = inUtc830(y, m, d) ? [2, 2, '약 −2분'] : [30, 32, '약 −30~32분'];
+      let tAlt = null;
+      for (let c = cMax; c >= cMin; c--) { if (hourBranch(t - c) !== br) { tAlt = t - c; break; } }
+      if (tAlt !== null) {
+        const br2 = hourBranch(tAlt);
+        const stem2 = tAlt >= 23 * 60 ? dayPillar(...nextDate(y, m, d)).s : day.s;
         hourAlt = hourPillar(stem2, br2);
-        flags.push(`시주 경계 시각: 시계 시각 그대로면 ${fmt(hour)}시, 서울 경도 보정(약 −30분)을 하면 ${fmt(hourAlt)}시`);
+        flags.push(`시주 경계 시각: 시계 시각 그대로면 ${fmt(hour)}시, 서울 경도 보정(${cLabel})을 하면 ${fmt(hourAlt)}시`);
       }
       if (t >= 23 * 60) {
         const sameDayHour = hourPillar(day.s, br); // 당일 일간으로 시두를 세는 방식

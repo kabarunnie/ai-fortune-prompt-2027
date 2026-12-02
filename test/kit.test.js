@@ -46,6 +46,14 @@ test('경계 사례는 프롬프트에 「확인 필요」 두 후보로 들어�
   assert.match(K.buildStructured({ ...base, time: '13:10' }).text, /확인 필요: 시주 경계 시각/);
   assert.doesNotMatch(K.buildStructured(base).text, /확인 필요:/);
 });
+test('자기 점검 1은 「확인 필요」 후보를 제외하고, 후보 줄은 고정값이 아님을 밝힌다', () => {
+  const t = K.buildStructured({ ...base, time: '13:10' }).text;
+  assert.match(t, /「확인 필요」로 적힌 후보는 제외 — 고정값과 달라도 지우지 마/);
+  assert.match(t, /아래 「확인 필요」 줄은 고정값이 아니라 다른 계산 방식의 후보야/);
+  assert.ok(t.indexOf('다른 계산 방식의 후보야') < t.indexOf('- 확인 필요: 시주 경계 시각'));
+  // 후보가 없으면 후보 안내 줄도 없다(자기 점검의 제외 문구는 항상 있음)
+  assert.doesNotMatch(K.buildStructured(base).text, /다른 계산 방식의 후보야/);
+});
 test('선택 항목 반영: 분야·상황·말투·분량(자세히면 2027 월주 12개)', () => {
   const t = K.buildStructured({ ...base, interests: ['relation', 'study'], status: 'student', tone: 'warm', length: 'long' }).text;
   assert.match(t, /관계·연애, 공부·시험/); assert.match(t, /현재 상황: 학생/); assert.match(t, /다정하게/);

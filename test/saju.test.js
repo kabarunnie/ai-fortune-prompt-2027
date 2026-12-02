@@ -74,6 +74,34 @@ test('23시대 확인 필요 상자에 당일 일간 시주 후보를 구체적�
   assert.match(f, /당일 일간으로 보면 갑자\(甲子\) 같은 다른 값이 나올 수 있어요/);
   assert.match(f, /다음날 일간으로 병자\(丙子\)시/);
 });
+test('경도 보정 후보: −30분과 −32분을 모두 걸어 03:31 같은 2분 구간도 알린다', () => {
+  const f = (y, m, d, t) => P(y, m, d, t).flags.filter(x => /시주 경계/.test(x));
+  // 1995-03-14 03:31 → 시계 병인시, −32분이면 02:59 을축시로 바뀜(−30분만 보면 놓침)
+  const a = P(1995, 3, 14, '03:31');
+  assert.strictEqual(a.pillars.hour.ko, '병인');
+  assert.strictEqual(f(1995, 3, 14, '03:31').length, 1);
+  assert.match(f(1995, 3, 14, '03:31')[0], /약 −30~32분/);
+  assert.ok(a.alt.hour && a.alt.hour.b === 1);                       // 축시
+  // 경계 시각 앞뒤: 03:00·03:29(−30분도 바뀜), 03:30(−32분만 바뀜)은 후보, 03:32는 아님
+  for (const t of ['03:00', '03:29', '03:30', '03:31']) assert.strictEqual(f(1995, 3, 14, t).length, 1, t);
+  for (const t of ['03:32', '02:59', '04:00']) assert.strictEqual(f(1995, 3, 14, t).length, 0, t);
+});
+test('경도 보정 후보: 1954-03-21~1961-08-09(표준시 UTC+8:30)는 −2분으로 따로 계산한다', () => {
+  const f = (y, m, d, t) => P(y, m, d, t).flags.filter(x => /시주 경계/.test(x));
+  // 1957-12-01 11:10 → −30분이면 사시로 바뀌지만 이 기간 보정은 −2분(11:08)이라 오시 그대로 → 후보 없음
+  const a = P(1957, 12, 1, '11:10');
+  assert.strictEqual(f(1957, 12, 1, '11:10').length, 0);
+  assert.strictEqual(a.alt.hour, null);
+  // 11:01(−2분이면 10:59 사시)은 후보로 「약 −2분」 표시, 11:02는 아님
+  assert.match(f(1957, 12, 1, '11:01')[0], /약 −2분/);
+  assert.doesNotMatch(f(1957, 12, 1, '11:01')[0], /−30/);
+  assert.strictEqual(f(1957, 12, 1, '11:02').length, 0);
+  // 기간 경계: 1954-03-20은 보통(−30~32분), 1954-03-21과 1961-08-09는 −2분, 1961-08-10은 다시 보통
+  assert.match(f(1954, 3, 20, '11:10')[0], /약 −30~32분/);
+  assert.strictEqual(f(1954, 3, 21, '11:10').length, 0);
+  assert.strictEqual(f(1961, 8, 9, '11:10').length, 0);
+  assert.match(f(1961, 8, 10, '11:10')[0], /약 −30~32분/);
+});
 test('한국 시계의 옛 시간대·서머타임을 반영한다(1955 UTC+9:30 서머타임, 1988 UTC+10)', () => {
   assert.strictEqual(new Date(S.seoulToUtc(1988, 7, 1, 12, 0)).toISOString(), '1988-07-01T02:00:00.000Z');
   assert.strictEqual(new Date(S.seoulToUtc(1995, 3, 14, 12, 0)).toISOString(), '1995-03-14T03:00:00.000Z');
