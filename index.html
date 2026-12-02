@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 운세 프롬프트 빌더 — AI머니</title>
-<meta name="description" content="생년과 관심 분야를 고르면 ChatGPT·Gemini·Claude에 붙여 넣을 구조화 프롬프트를 만들어 줘요. 설치·가입·결제 없음, 입력은 내 브라우저 안에서만 쓰여요. 재미로 보는 콘텐츠.">
+<meta name="description" content="생년월일로 사주 네 기둥·일간·오행·십신과 2027 정미년 세운을 이 브라우저 안에서 계산하고, ChatGPT·Gemini·Claude에 붙여 넣을 명리 풀이 프롬프트에 고정값으로 넣어 줘요. 설치·가입·결제 없음. 재미로 보는 콘텐츠.">
 <style>
   :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --bad:#9A3B33; --ok:#3F5443; }
   * { box-sizing: border-box; }
@@ -40,6 +40,14 @@
   .notice { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius:12px; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
   footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
   .err { border-color: var(--bad) !important; }
+  input[type=time] { width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font: inherit; }
+  table.pil { border-collapse: collapse; width: 100%; max-width: 560px; text-align: center; margin: 4px 0 12px; }
+  table.pil th { font-size: 13px; color: var(--muted); font-weight: 700; padding: 4px; }
+  table.pil td { border: 1.5px solid var(--line); background: #fff; font-size: 22px; font-weight: 800; padding: 8px 4px; line-height: 1.25; }
+  table.pil td small { display:block; font-size: 12px; font-weight: 600; color: var(--muted); }
+  table.pil td.dm { background:#FBEAE2; border-color: var(--coral); }
+  .facts { margin: 0; padding-left: 18px; } .facts li { margin: 2px 0; }
+  .warn { background:#FFF4E5; border:1.5px solid #D9A35B; border-radius:10px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -47,54 +55,60 @@
 <header>
   <span class="kicker">AI머니 · AI 활용 도구</span>
   <h1>2027 운세 프롬프트 빌더</h1>
-  <p class="lead">운세를 계산해 주는 도구가 아니에요. 생년과 관심 분야를 고르면 <b>ChatGPT·Gemini·Claude에 붙여 넣을 프롬프트</b>를 역할·입력·규칙·출력 형식 4칸으로 짜 줘요. 이 페이지는 입력을 저장하거나 보내지 않아요.</p>
+  <p class="lead">AI가 자주 틀리는 <b>만세력 계산(사주 네 기둥·일간·오행·십신)</b>을 이 도구가 절기 시각 기준으로 대신 하고, 그 값을 <b>고정값</b>으로 넣은 명리 풀이 프롬프트를 짜 줘요. ChatGPT·Gemini·Claude에 붙여 넣으면 돼요. 운세 풀이 자체는 AI가 하고, 이 페이지는 입력을 저장하거나 보내지 않아요.</p>
 </header>
 
 <div class="notice"><b>재미로 보는 콘텐츠예요.</b> AI의 풀이는 근거를 보장하지 않는 참고용이고, 건강·돈·법률 같은 결정을 대신하지 않아요. 은행·포털 등 어떤 서비스와도 관계없는 개인 제작물이에요. <b>이름·연락처·주소는 넣지 마세요</b>(입력칸도 없어요).</div>
 
 <section class="card" id="c1">
-  <div class="bar"><span class="no">1</span><b>입력 — 이것만 고르면 돼요</b></div>
+  <div class="bar"><span class="no">1</span><b>입력 — 생년월일만 있으면 돼요</b></div>
   <div class="body">
     <div class="grid">
       <div>
-        <span class="lab">생일</span>
+        <span class="lab">양력 생년월일 (필수)</span>
         <div class="row3">
-          <input id="year" type="number" inputmode="numeric" min="1930" max="2015" placeholder="출생연도 (필수)" aria-label="출생연도">
+          <input id="year" type="number" inputmode="numeric" min="1930" max="2015" placeholder="연도" aria-label="출생연도">
           <input id="month" type="number" inputmode="numeric" min="1" max="12" placeholder="월" aria-label="월">
           <input id="day" type="number" inputmode="numeric" min="1" max="31" placeholder="일" aria-label="일">
         </div>
+        <div class="small">음력 생일이면 <a href="https://astro.kasi.re.kr/life/pageView/8" target="_blank" rel="noopener noreferrer">한국천문연구원 음양력 변환</a>에서 양력으로 바꿔 넣어 주세요.</div>
       </div>
-      <div><label for="calendar">양력·음력</label><select id="calendar"></select></div>
-      <div><label for="timeslot">태어난 시간대</label><select id="timeslot"></select></div>
-      <div><label for="gender">성별</label><select id="gender"></select></div>
-      <div><label for="status">현재 상황</label><select id="status"></select></div>
-      <div><label for="lens">풀이 관점</label><select id="lens"></select></div>
+      <div><label for="time">태어난 시각 (선택, 한국 시계)</label><input id="time" type="time" aria-label="태어난 시각"><div class="small">넣으면 시주까지 계산해요. 모르면 비워 두세요.</div></div>
+      <div><label for="status">현재 상황 (선택)</label><select id="status"></select></div>
       <div><label for="tone">말투</label><select id="tone"></select></div>
       <div><label for="length">분량</label><select id="length"></select></div>
     </div>
     <div style="margin-top:16px"><span class="lab">보고 싶은 분야 (하나 이상)</span><div class="checks" id="interests"></div></div>
-    <button class="act" id="mk">프롬프트 만들기</button>
+    <button class="act" id="mk">계산하고 프롬프트 만들기</button>
     <span class="small" id="mkmsg" role="status"></span>
   </div>
 </section>
 
+<section class="card" id="c-calc">
+  <div class="bar"><span class="no">2</span><b>계산 결과 — 이 브라우저 안에서 계산했어요</b></div>
+  <div class="body">
+    <div id="calc"><span class="small">생년월일을 넣고 「계산하고 프롬프트 만들기」를 눌러 주세요.</span></div>
+    <p class="small" style="margin:10px 0 0">연주는 입춘, 월주는 12절 절입 시각(한국 표준시) 기준이에요. 절기 시각은 한국천문연구원 2021~2027년 발표값과 1분 안으로 맞는 것을 확인했어요. 시주는 시계 시각 그대로(경도 보정 없음) 계산하고, 경계에 걸리면 「확인 필요」로 두 후보를 함께 보여 줘요. 대운은 계산하지 않아요.</p>
+  </div>
+</section>
+
 <section class="card" id="c2">
-  <div class="bar"><span class="no">2</span><b>결과 — 복사해서 쓰는 AI에 붙여 넣기</b></div>
+  <div class="bar"><span class="no">3</span><b>프롬프트 — 복사해서 쓰는 AI에 붙여 넣기</b></div>
   <div class="body">
     <div class="tabs" role="group" aria-label="프롬프트 방식">
-      <button class="tab" id="t-structured" aria-pressed="true">4칸 구조</button>
+      <button class="tab" id="t-structured" aria-pressed="true">명리 프롬프트</button>
       <button class="tab" id="t-oneline" aria-pressed="false">한 줄 질문(비교용)</button>
     </div>
-    <pre id="prompt" aria-live="polite">위에서 생년을 넣고 「프롬프트 만들기」를 눌러 주세요.</pre>
+    <pre id="prompt" aria-live="polite">위에서 생년월일을 넣고 「계산하고 프롬프트 만들기」를 눌러 주세요.</pre>
     <div class="small" id="pnote"></div>
     <button class="act" id="cp">복사</button><span class="small" id="cpmsg" role="status"></span>
     <div class="links small">붙여 넣을 곳(새 창): <a id="l-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT</a><a id="l-gemini" target="_blank" rel="noopener noreferrer">Gemini</a><a id="l-claude" target="_blank" rel="noopener noreferrer">Claude</a></div>
-    <p class="small" style="margin:10px 0 0">같은 정보로 「4칸 구조」와 「한 줄 질문」을 각각 복사해 같은 AI에 넣어 보면 답이 어떻게 달라지는지 비교할 수 있어요. 복사해 붙여 넣은 내용은 쓰는 AI 서비스가 받아요.</p>
+    <p class="small" style="margin:10px 0 0">「명리 프롬프트」는 계산값을 고정해 두고 풀이 순서·근거 표기·자기 점검까지 요청해요. 「한 줄 질문」과 각각 복사해 같은 AI에 넣어 보면 차이를 볼 수 있어요. 복사해 붙여 넣은 내용은 쓰는 AI 서비스가 받아요.</p>
   </div>
 </section>
 
 <section class="card" id="c3">
-  <div class="bar"><span class="no">3</span><b>답을 받은 다음 — 이어 물어보기</b></div>
+  <div class="bar"><span class="no">4</span><b>답을 받은 다음 — 이어 물어보기</b></div>
   <div class="body" id="fu"></div>
 </section>
 
@@ -103,6 +117,8 @@
   AI머니(@aisuwang) · 개인 제작물이며 어떤 은행·포털·AI 회사와도 관계없어요. 이 페이지는 쿠키·저장소를 쓰지 않고, 입력을 보내는 요청이 없어요.
 </footer>
 </div>
+<script src="jeol-table.js"></script>
+<script src="saju.js"></script>
 <script src="kit.js"></script>
 <script>
 (function(){
@@ -110,7 +126,7 @@
   const K = window.Fortune, O = K.OPTIONS;
   let mode = 'structured', current = { structured: '', oneline: '' };
 
-  ['calendar','timeslot','gender','status','lens','tone','length'].forEach(id => {
+  ['status','tone','length'].forEach(id => {
     $('#' + id).innerHTML = Object.entries(O[id]).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
     $('#' + id).value = K.DEFAULTS[id];
   });
@@ -119,28 +135,39 @@
   K.AI_LINKS.forEach(l => { const a = $('#l-' + l.id); a.href = l.url; });
 
   const read = () => ({
-    year: $('#year').value, month: $('#month').value, day: $('#day').value,
-    calendar: $('#calendar').value, timeslot: $('#timeslot').value, gender: $('#gender').value, status: $('#status').value,
-    lens: $('#lens').value, tone: $('#tone').value, length: $('#length').value,
+    year: $('#year').value, month: $('#month').value, day: $('#day').value, time: $('#time').value,
+    status: $('#status').value, tone: $('#tone').value, length: $('#length').value,
     interests: Array.from(document.querySelectorAll('#interests input:checked')).map(i => i.value),
   });
-  const LABELS = { year: '출생연도(1930~2015)', month: '월(1~12)', day: '일(없는 날짜예요)', interests: '분야 하나 이상', calendar: '양력·음력', timeslot: '태어난 시간대', gender: '성별', status: '현재 상황', lens: '풀이 관점', tone: '말투', length: '분량' };
+  const LABELS = { year: '출생연도(1930~2015)', month: '월(1~12)', day: '일(없는 날짜예요)', time: '시각(00:00~23:59)', interests: '분야 하나 이상', status: '현재 상황', tone: '말투', length: '분량' };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  function renderCalc(r) {
+    const p = r.pillars, S = window.Saju, s = r.sipsin, c = r.elements.counts;
+    const cell = (x, ss, dm) => x ? `<td${dm ? ' class="dm"' : ''}>${x.han}<small>${x.ko}${ss ? ' · ' + ss : ''}</small></td>` : '<td><small>정보 없음</small></td>';
+    const flags = r.flags.map(f => `<div class="warn">확인 필요 — ${esc(f)}</div>`).join('');
+    $('#calc').innerHTML = `<table class="pil"><tr><th>시주</th><th>일주</th><th>월주</th><th>연주</th></tr>
+      <tr>${cell(p.hour, s.hourStem)}${cell(p.day, '일간', true)}${cell(p.month, s.monthStem)}${cell(p.year, s.yearStem)}</tr></table>` + flags +
+      `<ul class="facts small"><li><b>일간</b> ${r.dayMaster.ko}(${r.dayMaster.han}) · ${r.dayMaster.yin ? '음' : '양'}의 ${r.dayMaster.el}</li>
+      <li><b>오행</b>(${r.elements.basis}글자) 목 ${c[0]} · 화 ${c[1]} · 토 ${c[2]} · 금 ${c[3]} · 수 ${c[4]}</li>
+      <li><b>지지 십신</b> 연지 ${s.yearBranch} · 월지 ${s.monthBranch} · 일지 ${s.dayBranch} · 시지 ${s.hourBranch || '정보 없음'}</li>
+      <li><b>2027 세운 정미(丁未)</b> 丁 = ${r.annual.stemSipsin} · 未 = ${r.annual.branchSipsin}${r.annual.natal.length ? ' · ' + esc(r.annual.natal.join(', ')) : ''}</li></ul>`;
+  }
 
   function show() {
-    $('#prompt').textContent = current[mode] || '위에서 생년을 넣고 「프롬프트 만들기」를 눌러 주세요.';
+    $('#prompt').textContent = current[mode] || '위에서 생년월일을 넣고 「계산하고 프롬프트 만들기」를 눌러 주세요.';
     $('#t-structured').setAttribute('aria-pressed', mode === 'structured');
     $('#t-oneline').setAttribute('aria-pressed', mode === 'oneline');
-    $('#pnote').textContent = current[mode] ? `글자 ${current[mode].length}자 · ${mode === 'structured' ? '역할·입력·규칙·출력 형식 4칸' : '구조 없는 한 줄 질문'}` : '';
+    $('#pnote').textContent = current[mode] ? `글자 ${current[mode].length}자 · ${mode === 'structured' ? '역할 · 고정값 · 풀이 순서 · 규칙 · 답 형식 예시 · 자기 점검' : '고정값 없는 한 줄 질문'}` : '';
   }
   function build() {
-    ['year','month','day'].forEach(i => $('#' + i).classList.remove('err'));
+    ['year','month','day','time'].forEach(i => $('#' + i).classList.remove('err'));
     const inp = read(), v = K.validate(inp);
     if (!v.ok) {
       v.errors.forEach(e => { const n = $('#' + e); if (n) n.classList.add('err'); });
       $('#mkmsg').textContent = '확인해 주세요: ' + v.errors.map(e => LABELS[e] || e).join(', '); $('#mkmsg').className = 'small fail';
       return false;
     }
-    current.structured = K.buildStructured(inp).text; current.oneline = K.buildOneLine(inp).text;
+    const st = K.buildStructured(inp); current.structured = st.text; current.oneline = K.buildOneLine(inp).text; renderCalc(st.calc);
     $('#mkmsg').textContent = '만들었어요. 아래에서 복사하세요.'; $('#mkmsg').className = 'small ok';
     $('#fu').innerHTML = K.followUps(inp).map((f, i) => `<button class="chip" data-i="${i}">${f.label}</button>`).join('') +
       '<div class="small" id="fumsg" role="status">버튼을 누르면 이어 물을 문장이 복사돼요. 답을 받은 같은 대화창에 붙여 넣으세요.</div>';
@@ -163,7 +190,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('demo') === '1') {
     $('#year').value = '1995'; $('#month').value = '3'; $('#day').value = '14';
-    $('#status').value = 'worker'; $('#lens').value = 'saju'; $('#length').value = 'normal';
+    $('#status').value = 'worker'; $('#length').value = 'normal'; if (q.get('time')) $('#time').value = q.get('time');
     document.querySelectorAll('#interests input').forEach(i => { i.checked = ['work','money','health'].includes(i.value); });
     build(); if (q.get('view') === 'oneline') { mode = 'oneline'; show(); }
   }
